@@ -20,11 +20,11 @@ button:disabled{opacity:.35;cursor:default}
 .ic{width:40px;padding:0;display:inline-grid;place-items:center;font-size:15px;background:transparent;color:var(--txt)}
 .ic:hover:not(:disabled){background:var(--line)}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(#0b0e11,#14181c);border-bottom:1px solid #2c3440;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
-header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+header{position:relative}
+header .wrap{display:flex;align-items:center;gap:26px;min-height:88px}
 h1{margin:0;display:flex;align-items:center;gap:10px;flex:none}
 h1 a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-h1 .word{font:800 27px/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.035em;color:#fff}
+h1 .word{font:400 34px/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.045em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 h1 .word i{font-style:normal;color:#00e054}
 h1 svg{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 nav.top{display:flex;align-items:center;gap:22px;margin-left:auto}
@@ -32,12 +32,24 @@ nav.top a{color:#9ab;text-decoration:none;font:600 12.5px/1 Inter,sans-serif;let
 nav.top a:hover,nav.top a:focus-visible{color:#fff;outline:none;border-bottom-color:#00e054}
 .addtop{background:#00ac1c;color:#fff;border-radius:3px;min-height:34px;padding:0 14px;font:700 12px/1 Inter,sans-serif;letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .addtop:hover:not(:disabled){background:#00c22a;color:#fff}
-@media(max-width:640px){nav.top a{display:none}header .wrap{min-height:60px}h1 .word{font-size:22px}}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(70% 90% at 85% 0,#173447,transparent 70%),radial-gradient(60% 80% at 0 0,#10301f,transparent 70%),#0b0e11;border-bottom:1px solid #222b34}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(11,14,17,.92) 0,rgba(14,18,22,.35) 28%,rgba(20,24,28,.45) 70%,var(--bg) 100%),linear-gradient(90deg,rgba(20,24,28,.9),transparent 38%,transparent 62%,rgba(20,24,28,.9))}
+.navsearch{position:relative;width:250px;flex:none}
+.navsearch input{min-height:38px;border-radius:999px;padding:8px 14px 8px 36px;font-size:15px;background:rgba(255,255,255,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23bcd' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 4 4'/%3E%3C/svg%3E") 13px 50%/15px no-repeat;border:1px solid rgba(255,255,255,.16);box-shadow:none;transition:background-color .15s,width .2s}
+.navsearch input:focus{background-color:#fff;color:#14181c;outline:none}
+.navsearch input::placeholder{color:#abc}
+.navsearch .results{left:auto;right:0;width:min(420px,92vw)}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:.09em;color:#8fa0b0;padding-top:2px;padding-bottom:6px}
+.stats b{color:#fff;font-size:15px;letter-spacing:0;margin-right:5px}
+.stats span{display:flex;align-items:baseline}
+.whohint{grid-column:1/-1;margin:0;color:var(--mute);font-size:13px}
+@media(max-width:760px){nav.top a{display:none}}
+@media(max-width:640px){header .wrap{min-height:64px;flex-wrap:wrap;gap:12px;padding-top:12px;padding-bottom:12px}h1 .word{font-size:26px}nav.top{margin-left:0;width:100%}.navsearch{width:100%}}
 .tag{margin:0;color:var(--mute);font-size:13px}
-.stage{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.back{position:absolute;inset:-40px;filter:blur(40px) saturate(1.2);opacity:.55}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.2),var(--bg) 95%),linear-gradient(90deg,var(--bg),transparent 30%,transparent 70%,var(--bg))}
-.stage .wrap{position:relative;z-index:1;padding-top:34px;padding-bottom:34px}
+.stage{position:relative}
+.back{position:absolute;inset:0;z-index:-1;opacity:.7}
+
+.stage .wrap{position:relative;padding-top:18px;padding-bottom:44px}
 .ticket{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:28px;align-items:end}
 .label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:none;color:var(--txt);margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .live{width:8px;height:8px;border-radius:50%;background:var(--orange)}
@@ -105,17 +117,19 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><a href="#" aria-label="Movie Night home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e054"/><stop offset="1" stop-color="#40bcf4"/></linearGradient></defs><rect x="1" y="5" width="32" height="24" rx="5" fill="url(#lg)"/><g fill="#14181c"><rect x="4" y="8" width="3" height="3" rx="1"/><rect x="4" y="15.5" width="3" height="3" rx="1"/><rect x="4" y="23" width="3" height="3" rx="1"/><rect x="27" y="8" width="3" height="3" rx="1"/><rect x="27" y="15.5" width="3" height="3" rx="1"/><rect x="27" y="23" width="3" height="3" rx="1"/><path d="M14 11.5v11l9-5.5z"/></g></svg><span class="word">movie<i>night</i></span></a></h1>
-<nav class="top" aria-label="Sections"><a href="#now">NOW SHOWING</a><a href="#queue">UP NEXT</a><a href="#hist" onclick="document.getElementById('hist').open=true">WATCHED</a><button type="button" class="addtop" onclick="const q=document.getElementById('q');q.scrollIntoView({block:'center'});q.focus()">+ ADD FILM</button></nav></div></header>
+
 
 <div id="app" hidden>
-<section class="stage"><div class="back" id="back"></div><div class="wrap" id="now"></div></section>
+<div class="hero"><div class="back" id="back"></div>
+<header><div class="wrap"><h1><a href="#" aria-label="Movie Night home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e054"/><stop offset="1" stop-color="#40bcf4"/></linearGradient></defs><rect x="1" y="5" width="32" height="24" rx="5" fill="url(#lg)"/><g fill="#14181c"><rect x="4" y="8" width="3" height="3" rx="1"/><rect x="4" y="15.5" width="3" height="3" rx="1"/><rect x="4" y="23" width="3" height="3" rx="1"/><rect x="27" y="8" width="3" height="3" rx="1"/><rect x="27" y="15.5" width="3" height="3" rx="1"/><rect x="27" y="23" width="3" height="3" rx="1"/><path d="M14 11.5v11l9-5.5z"/></g></svg><span class="word">movie<i>night</i></span></a></h1>
+<nav class="top" aria-label="Sections"><a href="#now">NOW SHOWING</a><a href="#queue">UP NEXT</a><a href="#hist" onclick="document.getElementById('hist').open=true">WATCHED</a><div class="search navsearch"><input id="q" placeholder="Search films…" autocomplete="off" aria-label="Search for a film"><div class="results" id="results" role="listbox"></div></div></nav></div><div class="wrap stats" id="stats"></div></header>
+<section class="stage"><div class="wrap" id="now"></div></section></div>
 <main class="wrap">
 <p class="status" id="status">Loading the queue…</p>
-<div class="sec"><h2>ADD A FILM</h2></div>
+<div class="sec"><h2>YOUR NAME</h2></div>
 <form id="add">
-<div class="search"><input id="q" placeholder="Search for a film…" autocomplete="off" aria-label="Search for a film"><div class="results" id="results" role="listbox"></div></div>
-<input id="who" style="grid-column:1/-1" placeholder="Your name" maxlength="40" aria-label="Your name">
+
+<input id="who" style="grid-column:1/-1" placeholder="Your name" maxlength="40" aria-label="Your name"><p class="whohint">Films you add from the search bar at the top are credited to this name.</p>
 </form>
 <div class="sec"><h2>UP NEXT</h2><span class="count" id="qcount"></span></div>
 <ol id="queue"></ol>
@@ -164,7 +178,7 @@ function start() {
   $("app").hidden = false;
   $("who").value = store.get("mq-name");
 
-  if (firebaseConfig.apiKey.startsWith("PASTE")) { setStatus("Firebase keys aren't added yet. Paste them at the top of this file.", true); render(); return; }
+  if (firebaseConfig.apiKey.startsWith("PASTE")) { setStatus("Firebase keys aren't added yet. Paste them at the top of this file.", true); return; }
 
   /* ---------- Firebase: one shared list for everyone, in the "movies" collection ---------- */
   const db = getFirestore(initializeApp(firebaseConfig));
@@ -200,8 +214,9 @@ function start() {
     $("now").innerHTML = c
       ? `<div class="ticket">${poster(c, "", "w500")}<div><p class="label"><span class="live"></span>NOW SHOWING</p><p class="big">${esc(c.title)}${yr(c)}</p><div class="meta">${meta(c)}</div>${c.overview ? `<p class="overview">${esc(c.overview)}</p>` : ""}
          <div class="row"><button class="solid" data-a="done" data-id="${esc(c.id)}">Watched it, next one</button><button data-a="back" data-id="${esc(c.id)}">Back to queue</button></div></div></div>`
-      : `<div class="ticket"><div class="poster" style="background:linear-gradient(135deg,#2c3440,#1c2228)"><b>?</b></div><div><p class="label">NOW SHOWING</p><p class="big">${q.length ? "Nothing on yet" : "The screen is dark"}</p><div class="meta">${q.length ? "Start the top film when everyone's ready." : "Search for a film below to get the queue going."}</div>`
+      : `<div class="ticket"><div class="poster" style="background:linear-gradient(135deg,#2c3440,#1c2228)"><b>?</b></div><div><p class="label">NOW SHOWING</p><p class="big">${q.length ? "Nothing on yet" : "The screen is dark"}</p><div class="meta">${q.length ? "Start the top film when everyone's ready." : "Search for a film at the top to get the queue going."}</div>`
         + (q.length ? `<div class="row"><button class="solid" data-a="play" data-id="${esc(q[0].id)}">Start ${esc(q[0].title)}</button></div>` : "") + "</div></div>";
+    $("stats").innerHTML = `<span><b>${q.length}</b>QUEUED</span><span><b>${watched().length}</b>WATCHED</span><span><b>${new Set(items.map(m => (m.by || "").trim().toLowerCase()).filter(Boolean)).size}</b>FRIENDS ADDING</span>`;
     $("qcount").textContent = q.length ? q.length + (q.length === 1 ? " film" : " films") : "";
     $("queue").innerHTML = q.length ? q.map((m, i) => `<li><span class="num">${i + 1}</span>${poster(m, "sm", "w92")}<div><div class="t">${esc(m.title)}${yr(m)}${i === 0 ? '<span class="pill">NEXT</span>' : ""}</div><div class="n">${meta(m)}</div></div>
       <div class="acts"><button class="ic" aria-label="Move ${esc(m.title)} up" data-a="up" data-id="${esc(m.id)}" ${i === 0 ? "disabled" : ""}>↑</button><button class="ic" aria-label="Move ${esc(m.title)} down" data-a="down" data-id="${esc(m.id)}" ${i === q.length - 1 ? "disabled" : ""}>↓</button><button data-a="play" data-id="${esc(m.id)}">Watch now</button><button class="ic" aria-label="Remove ${esc(m.title)}" data-a="del" data-id="${esc(m.id)}">✕</button></div></li>`).join("")
