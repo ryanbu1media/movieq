@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14181c;--panel:#1c2228;--card:#202830;--line:#2c3440;--ink:#e2e8ee;--txt:#9ab;--mute:#678;--green:#00b020;--green2:#40bcf4;--orange:#ff8000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+button{min-height:40px;padding:0 14px;border-radius:4px;border:0;background:#456;color:#def;font-weight:600;font-size:13px;letter-spacing:.02em;cursor:pointer}
+button:hover:not(:disabled){background:#567;color:#fff}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--green2);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.solid{background:var(--green);color:#fff}
+.solid:hover:not(:disabled){background:#00c42a}
+.ic{width:40px;padding:0;display:inline-grid;place-items:center;font-size:15px;background:transparent;color:var(--txt)}
+.ic:hover:not(:disabled){background:var(--line)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#0e1114;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+h1{margin:0;font:700 22px/1 Inter,sans-serif;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h1 svg{flex:none}
+.tag{margin:0;color:var(--mute);font-size:13px}
+.stage{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.back{position:absolute;inset:-40px;filter:blur(40px) saturate(1.2);opacity:.55}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,28,.2),var(--bg) 95%),linear-gradient(90deg,var(--bg),transparent 30%,transparent 70%,var(--bg))}
+.stage .wrap{position:relative;z-index:1;padding-top:34px;padding-bottom:34px}
+.ticket{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:28px;align-items:end}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:none;color:var(--txt);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.big{font:700 clamp(30px,6vw,46px)/1.08 "Source Serif 4",Georgia,serif;color:#fff;margin:0;overflow-wrap:anywhere}
+.meta{color:var(--txt);margin:12px 0 20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.poster{aspect-ratio:2/3;border-radius:4px;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(221,238,255,.25) inset,0 6px 18px rgba(0,0,0,.5)}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);border-radius:inherit}
+.poster b{font:700 clamp(28px,5vw,44px)/1 "Source Serif 4",Georgia,serif;color:rgba(255,255,255,.9);z-index:1}
+.poster.sm{width:46px;border-radius:3px}.poster.sm b{font-size:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#def}
+.chip i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#14181c;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+main{padding:10px 16px 70px}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h2{margin:0;font:600 13px/1.4 Inter,sans-serif;letter-spacing:.08em;color:var(--txt)}
+.count{color:var(--mute);font-size:13px}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:8px;background:var(--panel);border-radius:6px;padding:12px}
+form #title{grid-column:1/-1}
+input{width:100%;min-height:40px;padding:8px 12px;font-size:16px;border:0;border-radius:4px;background:#2c3440;color:#fff;box-shadow:inset 0 1px 0 rgba(0,0,0,.3)}
+input::placeholder{color:#789}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.ticket{grid-template-columns:minmax(0,1fr);align-items:start}.ticket .poster{width:120px}}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+li:hover{background:rgba(255,255,255,.02)}
+.num{font:600 15px/1 Inter,sans-serif;color:var(--mute);width:24px;text-align:right}
+.t{font:700 18px/1.25 "Source Serif 4",Georgia,serif;color:#fff;overflow-wrap:anywhere}
+.n{color:var(--txt);font-size:13px;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px}
+.pill{font:600 10px/1 Inter,sans-serif;letter-spacing:.1em;color:#fff;background:var(--orange);border-radius:3px;padding:3px 6px;margin-left:10px;vertical-align:3px}
+.acts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){li{grid-template-columns:auto auto minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-start;padding-left:38px}}
+.status{color:var(--txt);margin:14px 0 0}
+.status:empty{display:none}
+.err{color:#ff9a6a;font-weight:600}
+.hint{color:var(--mute);text-align:center;padding:28px;background:var(--panel);border-radius:6px}
+details{margin-top:34px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;font:600 13px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--txt);border-bottom:1px solid var(--line)}
+summary::before{content:"▸";color:var(--mute)}
+details[open] summary::before{content:"▾"}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:16px}
+.shelf .card{display:grid;gap:6px;align-content:start}
+.shelf .poster b{font-size:26px}
+.shelf .t{font-size:14px}
+.shelf .n{font-size:12px;margin:0;color:var(--mute)}
+.shelf .acts{justify-content:flex-start;gap:2px}
+.shelf button{min-height:32px;padding:0 8px;font-size:12px}
+.shelf .ic{width:32px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
+
+/* ---- standalone extras ---- */
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.back img{width:100%;height:100%;object-fit:cover}
+.search{position:relative;grid-column:1/-1}
+.results{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:#2c3440;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.55);max-height:420px;overflow:auto}
+.results:empty{display:none}
+.res{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:64px;padding:8px 12px;border-radius:0;background:transparent;text-align:left;color:#def;border-bottom:1px solid #3a4452}
+.res:hover,.res:focus-visible{background:#3a4452;outline:none}
+.res .poster{width:40px}
+.res .poster b{font-size:14px}
+.res .t{font-size:16px}
+.res small{color:var(--txt);font-weight:400}
+.res.plain{grid-template-columns:minmax(0,1fr)}
+.overview{max-width:60ch;color:#cdd;font-size:14px;margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.year{font:400 .6em Inter,sans-serif;color:var(--txt);margin-left:8px}
+.tmdb{display:block;margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="none" stroke="#9ab" stroke-width="2"/><path d="M11 9.5v7l6-3.5z" fill="#00b020"/></svg>Movie night</h1></div></header>
+
+<div id="app" hidden>
+<section class="stage"><div class="back" id="back"></div><div class="wrap" id="now"></div></section>
+<main class="wrap">
+<p class="status" id="status">Loading the queue…</p>
+<div class="sec"><h2>ADD A FILM</h2></div>
+<form id="add">
+<div class="search"><input id="q" placeholder="Search for a film…" autocomplete="off" aria-label="Search for a film"><div class="results" id="results" role="listbox"></div></div>
+<input id="who" style="grid-column:1/-1" placeholder="Your name" maxlength="40" aria-label="Your name">
+</form>
+<div class="sec"><h2>UP NEXT</h2><span class="count" id="qcount"></span></div>
+<ol id="queue"></ol>
+<details id="hist"><summary>WATCHED (0)</summary><div class="shelf" id="watched"></div></details>
+</main>
+<footer>Changes show up for everyone right away.<span class="tmdb">Film data and images from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>
+</div>
+
+<script type="module">
+/* =====================================================================
+   1) PASTE YOUR KEYS HERE
+   ===================================================================== */
+
+// TMDB: your "API Key" (the short one) from themoviedb.org > Settings > API
+const TMDB_KEY = "PASTE_TMDB_API_KEY_HERE";
+
+// Firebase: the firebaseConfig object from Project settings > Your apps > Web app
+const firebaseConfig = {
+  apiKey: "PASTE_HERE",
+  authDomain: "PASTE_HERE",
+  projectId: "PASTE_HERE",
+  storageBucket: "PASTE_HERE",
+  messagingSenderId: "PASTE_HERE",
+  appId: "PASTE_HERE"
+};
+
+/* =====================================================================
+   2) Everything below works as is. No need to edit.
+   ===================================================================== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IMG = "https://image.tmdb.org/t/p/";           // TMDB image base URL
+const status = $("status");
+const setStatus = (t, err) => { status.textContent = t; status.className = "status" + (err ? " err" : ""); };
+const store = { get(k){ try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+                set(k,v){ try { localStorage.setItem(k, v); } catch {} } };
+
+start();
+
+function start() {
+  $("app").hidden = false;
+  $("who").value = store.get("mq-name");
+
+  if (firebaseConfig.apiKey.startsWith("PASTE")) { setStatus("Firebase keys aren't added yet. Paste them at the top of this file.", true); render(); return; }
+
+  /* ---------- Firebase: one shared list for everyone, in the "movies" collection ---------- */
+  const db = getFirestore(initializeApp(firebaseConfig));
+  const col = collection(db, "movies");
+  const ref = id => doc(db, "movies", id);
+  let items = [], busy = false;
+
+  const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+  const queue = () => items.filter(m => m.status === "queue").sort(byOrder);
+  const current = () => items.find(m => m.status === "now");
+  const watched = () => items.filter(m => m.status === "watched").sort((a, b) => (b.watchedAt || 0) - (a.watchedAt || 0));
+  const minOrder = () => Math.min(0, ...queue().map(m => m.order ?? 0));
+  const maxOrder = () => Math.max(0, ...queue().map(m => m.order ?? 0));
+
+  /* ---------- Look helpers: real poster if we have one, coloured tile if not ---------- */
+  const hash = t => { let h = 0; for (const c of String(t || "").toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const initials = t => { const w = String(t || "?").replace(/^(the|a|an)\s+/i, "").split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w[1] ? w[1][0] : "")).toUpperCase(); };
+  const safePath = p => typeof p === "string" && /^\/[A-Za-z0-9._-]+$/.test(p);   // TMDB image paths look like /abc123.jpg
+  function poster(m, cls, size = "w342") {
+    const h = hash(m.title), a = h % 360, b = (a + 40 + (h >> 9) % 80) % 360;
+    const img = safePath(m.poster) ? `<img src="${IMG}${size}${m.poster}" alt="" loading="lazy">` : "";
+    return `<div class="poster ${cls || ""}" style="background:linear-gradient(${150 + (h >> 4) % 60}deg,hsl(${a} 70% 48%),hsl(${b} 65% 22%))"><b>${esc(initials(m.title))}</b>${img}</div>`;
+  }
+  const chip = name => { if (!name) return ""; const c = hash(name) % 360; return `<span class="chip"><i style="background:hsl(${c} 80% 72%)">${esc(String(name).trim()[0] || "?").toUpperCase()}</i>${esc(name)}</span>`; };
+  const meta = m => chip(m.by);
+  const yr = m => m.year ? `<span class="year">${esc(m.year)}</span>` : "";
+
+  /* ---------- Draw the page ---------- */
+  function render() {
+    const c = current(), q = queue();
+    $("back").innerHTML = c && safePath(c.backdrop) ? `<img src="${IMG}w1280${c.backdrop}" alt="">` : "";
+    $("back").style.filter = c && safePath(c.backdrop) ? "blur(2px) brightness(.7)" : "";
+    $("now").innerHTML = c
+      ? `<div class="ticket">${poster(c, "", "w500")}<div><p class="label"><span class="live"></span>NOW SHOWING</p><p class="big">${esc(c.title)}${yr(c)}</p><div class="meta">${meta(c)}</div>${c.overview ? `<p class="overview">${esc(c.overview)}</p>` : ""}
+         <div class="row"><button class="solid" data-a="done" data-id="${esc(c.id)}">Watched it, next one</button><button data-a="back" data-id="${esc(c.id)}">Back to queue</button></div></div></div>`
+      : `<div class="ticket"><div class="poster" style="background:linear-gradient(135deg,#2c3440,#1c2228)"><b>?</b></div><div><p class="label">NOW SHOWING</p><p class="big">${q.length ? "Nothing on yet" : "The screen is dark"}</p><div class="meta">${q.length ? "Start the top film when everyone's ready." : "Search for a film below to get the queue going."}</div>`
+        + (q.length ? `<div class="row"><button class="solid" data-a="play" data-id="${esc(q[0].id)}">Start ${esc(q[0].title)}</button></div>` : "") + "</div></div>";
+    $("qcount").textContent = q.length ? q.length + (q.length === 1 ? " film" : " films") : "";
+    $("queue").innerHTML = q.length ? q.map((m, i) => `<li><span class="num">${i + 1}</span>${poster(m, "sm", "w92")}<div><div class="t">${esc(m.title)}${yr(m)}${i === 0 ? '<span class="pill">NEXT</span>' : ""}</div><div class="n">${meta(m)}</div></div>
+      <div class="acts"><button class="ic" aria-label="Move ${esc(m.title)} up" data-a="up" data-id="${esc(m.id)}" ${i === 0 ? "disabled" : ""}>↑</button><button class="ic" aria-label="Move ${esc(m.title)} down" data-a="down" data-id="${esc(m.id)}" ${i === q.length - 1 ? "disabled" : ""}>↓</button><button data-a="play" data-id="${esc(m.id)}">Watch now</button><button class="ic" aria-label="Remove ${esc(m.title)}" data-a="del" data-id="${esc(m.id)}">✕</button></div></li>`).join("")
+      : '<p class="hint">Nothing queued yet. Search for a film above.</p>';
+    const w = watched();
+    $("hist").querySelector("summary").textContent = "WATCHED (" + w.length + ")";
+    $("watched").innerHTML = w.map(m => `<div class="card">${poster(m, "", "w185")}<div class="t">${esc(m.title)}</div><div class="n">${[m.by ? esc(m.by) : "", m.watchedAt ? new Date(m.watchedAt).toLocaleDateString() : ""].filter(Boolean).join(" · ")}</div>
+      <div class="acts"><button data-a="requeue" data-id="${esc(m.id)}">Again</button><button class="ic" aria-label="Remove ${esc(m.title)}" data-a="del" data-id="${esc(m.id)}">✕</button></div></div>`).join("");
+    if (busy) document.querySelectorAll("[data-a]").forEach(b => b.disabled = true);
+  }
+
+  /* ---------- Saving: one change at a time ---------- */
+  async function run(fn) {
+    if (busy) return; busy = true; render();
+    try { await fn(); setStatus(""); }
+    catch (e) { console.error(e); setStatus("That didn't save. Check the Firebase rules, then try again.", true); }
+    busy = false; render();
+  }
+  async function play(id) { const c = current(); if (c && c.id !== id) await updateDoc(ref(c.id), { status: "queue", order: minOrder() - 1 }); await updateDoc(ref(id), { status: "now" }); }
+  async function finish(id) { await updateDoc(ref(id), { status: "watched", watchedAt: Date.now() }); const next = queue().find(m => m.id !== id); if (next) await updateDoc(ref(next.id), { status: "now" }); }
+  async function move(id, dir) {
+    const q = queue(), i = q.findIndex(m => m.id === id), j = i + dir; if (i < 0 || j < 0 || j >= q.length) return;
+    let a = q[i].order ?? i, b = q[j].order ?? j; if (a === b) { a = i; b = j; }
+    await updateDoc(ref(q[i].id), { order: b }); await updateDoc(ref(q[j].id), { order: a });
+  }
+  async function addFilm(f) {
+    const by = $("who").value.trim().slice(0, 40);
+    store.set("mq-name", by);
+    await addDoc(col, { title: String(f.title).slice(0, 200), year: f.year || "", poster: f.poster || "", backdrop: f.backdrop || "",
+      overview: String(f.overview || "").slice(0, 600), tmdbId: f.tmdbId || 0, by, status: "queue", order: maxOrder() + 1, added: Date.now() });
+    $("q").value = ""; $("results").innerHTML = "";
+  }
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
+    const id = b.dataset.id, a = b.dataset.a;
+    if (a === "play") run(() => play(id));
+    else if (a === "done") run(() => finish(id));
+    else if (a === "back") run(() => updateDoc(ref(id), { status: "queue", order: minOrder() - 1 }));
+    else if (a === "up") run(() => move(id, -1));
+    else if (a === "down") run(() => move(id, 1));
+    else if (a === "requeue") run(() => updateDoc(ref(id), { status: "queue", order: maxOrder() + 1 }));
+    else if (a === "del") {   // tap twice to delete
+      if (b.dataset.sure) run(() => deleteDoc(ref(id)));
+      else { b.dataset.sure = "1"; b.textContent = "Sure?"; b.style.width = "auto"; b.style.padding = "0 10px";
+        setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = "✕"; b.style.width = ""; b.style.padding = ""; } }, 3000); }
+    }
+  });
+
+  /* ---------- TMDB search as you type ---------- */
+  let found = [], timer = 0, ctrl = null;
+  $("add").addEventListener("submit", e => e.preventDefault());
+  $("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(search, 300); });
+  async function search() {
+    const text = $("q").value.trim();
+    if (text.length < 2) { $("results").innerHTML = ""; return; }
+    const typed = { title: text };
+    if (TMDB_KEY.startsWith("PASTE")) { found = [typed]; drawResults("TMDB key isn't added yet, so there's no search."); return; }
+    ctrl?.abort(); ctrl = new AbortController();
+    try {
+      const r = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(TMDB_KEY)}&include_adult=false&query=${encodeURIComponent(text)}`, { signal: ctrl.signal });
+      const data = await r.json();
+      found = (data.results || []).slice(0, 8).map(m => ({ title: m.title, year: (m.release_date || "").slice(0, 4), poster: m.poster_path || "",
+        backdrop: m.backdrop_path || "", overview: m.overview || "", tmdbId: m.id }));
+      found.push(typed);
+      drawResults();
+    } catch (e) { if (e.name !== "AbortError") { found = [typed]; drawResults("Search isn't working right now."); } }
+  }
+  function drawResults(msg) {
+    $("results").innerHTML = (msg ? `<div class="res plain"><small>${esc(msg)}</small></div>` : "") + found.map((f, i) => f.tmdbId
+      ? `<button type="button" class="res" data-pick="${i}">${poster(f, "", "w92")}<span><span class="t">${esc(f.title)}</span> <small>${esc(f.year)}</small></span></button>`
+      : `<button type="button" class="res plain" data-pick="${i}"><span>Add “${esc(f.title)}” without a poster</span></button>`).join("");
+  }
+  $("results").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) run(() => addFilm(found[+b.dataset.pick])); });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) $("results").innerHTML = ""; });
+  $("q").addEventListener("keydown", e => { if (e.key === "Escape") $("results").innerHTML = ""; if (e.key === "ArrowDown") $("results").querySelector("button")?.focus(); });
+
+  /* ---------- Live updates from everyone ---------- */
+  const slow = setTimeout(() => setStatus("Can't reach the shared queue yet. Check your Firebase keys and rules.", true), 10000);
+  onSnapshot(col, s => {
+    clearTimeout(slow);
+    items = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(m => typeof m.title === "string");
+    if (status.textContent.startsWith("Loading") || status.textContent.startsWith("Can't")) setStatus("");
+    render();
+  }, err => { clearTimeout(slow); console.error(err); setStatus("Can't read the queue. Check the Firebase rules.", true); });
+  render();
+}
+</script>
+</body>
+</html>

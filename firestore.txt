@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One shared list for everyone who opens the page, in the "movies" collection.
+    // Nothing else in the database can be read or changed.
+    match /movies/{movie} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(
+            ['title','year','poster','backdrop','overview','tmdbId','by','status','order','added','watchedAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.get('by', '').size() <= 40
+        && request.resource.data.get('overview', '').size() <= 600
+        && request.resource.data.status in ['queue','now','watched'];
+    }
+  }
+}
