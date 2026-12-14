@@ -78,7 +78,7 @@ details[open] summary::before{content:"▾"}
 footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
 
 /* ---- standalone extras ---- */
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#1c2228}
 .back img{width:100%;height:100%;object-fit:cover}
 .search{position:relative;grid-column:1/-1}
 .results{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:#2c3440;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.55);max-height:420px;overflow:auto}
@@ -175,7 +175,7 @@ function start() {
   const safePath = p => typeof p === "string" && /^\/[A-Za-z0-9._-]+$/.test(p);   // TMDB image paths look like /abc123.jpg
   function poster(m, cls, size = "w342") {
     const h = hash(m.title), a = h % 360, b = (a + 40 + (h >> 9) % 80) % 360;
-    const img = safePath(m.poster) ? `<img src="${IMG}${size}${m.poster}" alt="" loading="lazy">` : "";
+    const img = safePath(m.poster) ? `<img src="${IMG}${size}${m.poster}" alt="" loading="lazy" onerror="this.remove()">` : "";
     return `<div class="poster ${cls || ""}" style="background:linear-gradient(${150 + (h >> 4) % 60}deg,hsl(${a} 70% 48%),hsl(${b} 65% 22%))"><b>${esc(initials(m.title))}</b>${img}</div>`;
   }
   const chip = name => { if (!name) return ""; const c = hash(name) % 360; return `<span class="chip"><i style="background:hsl(${c} 80% 72%)">${esc(String(name).trim()[0] || "?").toUpperCase()}</i>${esc(name)}</span>`; };
