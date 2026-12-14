@@ -24,9 +24,9 @@ header{position:relative}
 header .wrap{display:flex;align-items:center;gap:26px;min-height:88px}
 h1{margin:0;display:flex;align-items:center;gap:10px;flex:none}
 h1 a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-h1 .word{font:400 34px/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.045em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+h1 .word{font:400 29px/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.04em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 h1 .word i{font-style:normal;color:#00e054}
-h1 svg{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+h1 svg{flex:none}
 nav.top{display:flex;align-items:center;gap:22px;margin-left:auto}
 nav.top a{color:#9ab;text-decoration:none;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.11em;padding:10px 0;border-bottom:2px solid transparent}
 nav.top a:hover,nav.top a:focus-visible{color:#fff;outline:none;border-bottom-color:#00e054}
@@ -121,8 +121,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
 
 <div id="app" hidden>
 <div class="hero"><div class="back" id="back"></div>
-<header><div class="wrap"><h1><a href="#" aria-label="Movie Night home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e054"/><stop offset="1" stop-color="#40bcf4"/></linearGradient></defs><rect x="1" y="5" width="32" height="24" rx="5" fill="url(#lg)"/><g fill="#14181c"><rect x="4" y="8" width="3" height="3" rx="1"/><rect x="4" y="15.5" width="3" height="3" rx="1"/><rect x="4" y="23" width="3" height="3" rx="1"/><rect x="27" y="8" width="3" height="3" rx="1"/><rect x="27" y="15.5" width="3" height="3" rx="1"/><rect x="27" y="23" width="3" height="3" rx="1"/><path d="M14 11.5v11l9-5.5z"/></g></svg><span class="word">movie<i>night</i></span></a></h1>
-<nav class="top" aria-label="Sections"><a href="#now">NOW SHOWING</a><a href="#queue">UP NEXT</a><a href="#hist" onclick="document.getElementById('hist').open=true">WATCHED</a><div class="search navsearch"><input id="q" placeholder="Search films…" autocomplete="off" aria-label="Search for a film"><div class="results" id="results" role="listbox"></div></div></nav></div><div class="wrap stats" id="stats"></div></header>
+<header><div class="wrap"><h1><a href="#" aria-label="Movie Night home"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#00e054"/><path d="M11 8.5v11l9-5.5z" fill="#14181c"/></svg><span class="word">movienight</span></a></h1>
+<nav class="top" aria-label="Sections"><div class="search navsearch"><input id="q" placeholder="Search films…" autocomplete="off" aria-label="Search for a film"><div class="results" id="results" role="listbox"></div></div></nav></div><div class="wrap stats" id="stats"></div></header>
 <section class="stage"><div class="wrap" id="now"></div></section></div>
 <main class="wrap">
 <p class="status" id="status">Loading the queue…</p>
