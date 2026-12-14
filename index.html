@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Movie night</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#14181c;--panel:#1c2228;--card:#202830;--line:#2c3440;--ink:#e2e8ee;--txt:#9ab;--mute:#678;--green:#00b020;--green2:#40bcf4;--orange:#ff8000}
 *{box-sizing:border-box;min-width:0}
@@ -20,10 +20,19 @@ button:disabled{opacity:.35;cursor:default}
 .ic{width:40px;padding:0;display:inline-grid;place-items:center;font-size:15px;background:transparent;color:var(--txt)}
 .ic:hover:not(:disabled){background:var(--line)}
 .wrap{max-width:960px;margin:0 auto;padding:0 16px}
-header{background:#0e1114;border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
-h1{margin:0;font:700 22px/1 Inter,sans-serif;color:#fff;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-h1 svg{flex:none}
+header{background:linear-gradient(#0b0e11,#14181c);border-bottom:1px solid #2c3440;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+h1{margin:0;display:flex;align-items:center;gap:10px;flex:none}
+h1 a{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+h1 .word{font:800 27px/1 "Archivo Black",Inter,sans-serif;letter-spacing:-.035em;color:#fff}
+h1 .word i{font-style:normal;color:#00e054}
+h1 svg{flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+nav.top{display:flex;align-items:center;gap:22px;margin-left:auto}
+nav.top a{color:#9ab;text-decoration:none;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.11em;padding:10px 0;border-bottom:2px solid transparent}
+nav.top a:hover,nav.top a:focus-visible{color:#fff;outline:none;border-bottom-color:#00e054}
+.addtop{background:#00ac1c;color:#fff;border-radius:3px;min-height:34px;padding:0 14px;font:700 12px/1 Inter,sans-serif;letter-spacing:.1em;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.addtop:hover:not(:disabled){background:#00c22a;color:#fff}
+@media(max-width:640px){nav.top a{display:none}header .wrap{min-height:60px}h1 .word{font-size:22px}}
 .tag{margin:0;color:var(--mute);font-size:13px}
 .stage{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .back{position:absolute;inset:-40px;filter:blur(40px) saturate(1.2);opacity:.55}
@@ -96,7 +105,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 30px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="3" fill="none" stroke="#9ab" stroke-width="2"/><path d="M11 9.5v7l6-3.5z" fill="#00b020"/></svg>Movie night</h1></div></header>
+<header><div class="wrap"><h1><a href="#" aria-label="Movie Night home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e054"/><stop offset="1" stop-color="#40bcf4"/></linearGradient></defs><rect x="1" y="5" width="32" height="24" rx="5" fill="url(#lg)"/><g fill="#14181c"><rect x="4" y="8" width="3" height="3" rx="1"/><rect x="4" y="15.5" width="3" height="3" rx="1"/><rect x="4" y="23" width="3" height="3" rx="1"/><rect x="27" y="8" width="3" height="3" rx="1"/><rect x="27" y="15.5" width="3" height="3" rx="1"/><rect x="27" y="23" width="3" height="3" rx="1"/><path d="M14 11.5v11l9-5.5z"/></g></svg><span class="word">movie<i>night</i></span></a></h1>
+<nav class="top" aria-label="Sections"><a href="#now">NOW SHOWING</a><a href="#queue">UP NEXT</a><a href="#hist" onclick="document.getElementById('hist').open=true">WATCHED</a><button type="button" class="addtop" onclick="const q=document.getElementById('q');q.scrollIntoView({block:'center'});q.focus()">+ ADD FILM</button></nav></div></header>
 
 <div id="app" hidden>
 <section class="stage"><div class="back" id="back"></div><div class="wrap" id="now"></div></section>
